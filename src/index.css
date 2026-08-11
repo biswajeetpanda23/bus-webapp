@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Oriya', system-ui, sans-serif;
+  }
+}
+
+.font-odia {
+  font-family: 'Noto Sans Oriya', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Glassmorphism utilities */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.glass-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.glass-pill-active {
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+}
+
+.glass-panel {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.glass-card-player {
+  background: rgba(14, 14, 18, 0.68);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 255, 255, 0.03);
+}
+
+/* Bus vibration animations */
+@keyframes busVibrate {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  25% { transform: translate(0.5px, 0.8px) rotate(0.02deg); }
+  50% { transform: translate(-0.4px, -0.6px) rotate(-0.02deg); }
+  75% { transform: translate(0.6px, -0.3px) rotate(0.01deg); }
+}
+
+.animate-bus-motion {
+  animation: busVibrate 0.18s infinite ease-in-out;
+}
+
+@keyframes roadMove {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+/* Equalizer bars */
+@keyframes eqBar {
+  0%, 100% { height: 4px; }
+  50% { height: 18px; }
+}
+
+.animate-eq-1 { animation: eqBar 0.6s infinite ease-in-out 0.1s; }
+.animate-eq-2 { animation: eqBar 0.7s infinite ease-in-out 0.3s; }
+.animate-eq-3 { animation: eqBar 0.5s infinite ease-in-out 0.2s; }
+.animate-eq-4 { animation: eqBar 0.8s infinite ease-in-out 0.4s; }
+.animate-eq-5 { animation: eqBar 0.65s infinite ease-in-out 0.15s; }
+
+/* Parallax Keyframe Animations */
+@keyframes parallaxTranslate {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes gantryFlyover {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(-350px); }
+}
+
+.animate-parallax-far {
+  animation: parallaxTranslate var(--parallax-dur-far, 20s) linear infinite;
+}
+
+.animate-parallax-mid {
+  animation: parallaxTranslate var(--parallax-dur-mid, 10s) linear infinite;
+}
+
+.animate-parallax-fore {
+  animation: parallaxTranslate var(--parallax-dur-fore, 1.2s) linear infinite;
+}
+
+.animate-gantry-flyover {
+  animation: gantryFlyover var(--gantry-dur, 12s) linear infinite;
+}
+
+.animation-paused {
+  animation-play-state: paused !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.4);
+}

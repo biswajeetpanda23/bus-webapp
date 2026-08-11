@@ -1,0 +1,6 @@
+{
+  "name": "Odia Bus Radio",
+  "description": "An atmospheric, immersive Odia bus journey and music experience with conductor calls, ambient sounds, local playlists, and journey routes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
