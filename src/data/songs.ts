@@ -1,5 +1,7 @@
 import { Song, ConductorMessage, JourneyStop } from '../types';
 
+export const DEFAULT_SONG_COVER = '/images/song1.jpg';
+
 export interface BhubaneswarLandmark {
   id: string;
   nameOdia: string;
@@ -370,6 +372,19 @@ export const INITIAL_SONGS: Song[] = [
     src: 'https://cdn.pixabay.com/download/audio/2022/08/02/audio_88414434ef.mp3?filename=chill-indian-synth-118832.mp3',
     cover: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=300&auto=format&fit=crop&q=80',
     isSpotify: false,
+  },
+
+  {
+    id: 'youtube-odia-playlist',
+    title: '🎬 YouTube Odia Playlist',
+    artist: 'Added from YouTube',
+    album: 'YouTube Playlist',
+    category: 'youtube',
+    duration: 0,
+    src: 'https://www.youtube.com/playlist?list=PL6Ohl2PFZXYHs8Qf-6gbYWBLlpmgPUeNR&si=GUTaGeN2LgwL23su',
+    cover: DEFAULT_SONG_COVER,
+    sourceType: 'youtube',
+    externalUrl: 'https://www.youtube.com/playlist?list=PL6Ohl2PFZXYHs8Qf-6gbYWBLlpmgPUeNR&si=GUTaGeN2LgwL23su',
   },
 ];
 

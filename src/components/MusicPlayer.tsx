@@ -12,6 +12,7 @@ import {
   Disc3,
 } from 'lucide-react';
 import { Song } from '../types';
+import { DEFAULT_SONG_COVER } from '../data/songs';
 
 interface MusicPlayerProps {
   currentSong: Song;
@@ -77,7 +78,7 @@ export const MusicPlayer: React.FC<MusicPlayerProps> = ({
           <div className="flex items-center gap-3.5 w-full sm:w-auto min-w-0">
             <div className="relative group flex-shrink-0">
               <img
-                src={currentSong.cover}
+                src={currentSong.cover || DEFAULT_SONG_COVER}
                 alt={currentSong.title}
                 referrerPolicy="no-referrer"
                 className={`w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover shadow-2xl border border-white/20 transition-all duration-500 ${

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Song, BusState, AudioMixerState, Season } from './types';
-import { INITIAL_SONGS, CONDUCTOR_MESSAGES, JOURNEY_STOPS, BHUBANESWAR_LANDMARKS } from './data/songs';
+import { INITIAL_SONGS, CONDUCTOR_MESSAGES, JOURNEY_STOPS, BHUBANESWAR_LANDMARKS, DEFAULT_SONG_COVER } from './data/songs';
 import { busAudioEngine } from './utils/audioSynth';
 
 import { ExperienceBackground } from './components/ExperienceBackground';
@@ -140,6 +140,18 @@ export default function App() {
   useEffect(() => {
     if (!audioRef.current) return;
     const audio = audioRef.current;
+    const isYouTubeSource = currentSong.sourceType === 'youtube' || /^(https?:\/\/)?(www\.)?(youtube\.com|youtu\.be)\//i.test(currentSong.src);
+
+    if (isYouTubeSource) {
+      audio.pause();
+      audio.src = '';
+      setCurrentTime(0);
+      busAudioEngine.stopSynthMusic();
+      setIsPlaying(false);
+      window.open(currentSong.externalUrl || currentSong.src, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
     audio.src = currentSong.src;
     setCurrentTime(0);
 
@@ -149,7 +161,7 @@ export default function App() {
         busAudioEngine.startSynthMusic(volume * mixerState.musicVolume);
       });
     }
-  }, [currentSongIndex, currentSong.src]);
+  }, [currentSongIndex, currentSong.src, currentSong.sourceType, currentSong.externalUrl]);
 
   // Handle Play / Pause changes
   useEffect(() => {
@@ -296,7 +308,7 @@ export default function App() {
       album: 'User Uploads',
       duration: 200,
       src: URL.createObjectURL(file),
-      cover: '/images/song1.jpg',
+      cover: DEFAULT_SONG_COVER,
       isCustom: true,
     }));
 

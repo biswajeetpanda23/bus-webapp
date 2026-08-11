@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { X, Music, Plus, Play, Disc3, Trash2, Radio, Link2, Headphones } from 'lucide-react';
 import { Song } from '../types';
+import { DEFAULT_SONG_COVER } from '../data/songs';
 
 interface PlaylistModalProps {
   isOpen: boolean;
@@ -208,7 +209,7 @@ export const PlaylistModal: React.FC<PlaylistModalProps> = ({
 
                   <div className="relative w-11 h-11 rounded-xl overflow-hidden flex-shrink-0 border border-white/10">
                     <img
-                      src={song.cover}
+                      src={song.cover || DEFAULT_SONG_COVER}
                       alt={song.title}
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"

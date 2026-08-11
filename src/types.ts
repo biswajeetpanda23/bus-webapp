@@ -5,13 +5,15 @@ export interface Song {
   title: string;
   artist: string;
   album?: string;
-  category?: 'sambalpuri' | 'pop' | 'bhajan' | 'classics' | 'spotify' | 'all';
+  category?: 'sambalpuri' | 'pop' | 'bhajan' | 'classics' | 'spotify' | 'all' | 'youtube';
   duration: number; // in seconds
   src: string; // URL or blob
   cover: string; // image URL
   isCustom?: boolean;
   isSpotify?: boolean;
   spotifyEmbedUrl?: string;
+  sourceType?: 'audio' | 'youtube';
+  externalUrl?: string;
 }
 
 export interface ConductorMessage {
